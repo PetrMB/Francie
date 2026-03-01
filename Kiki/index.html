@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Francie pro Kiki">
+  <meta name="theme-color" content="#2c5282">
+  <title>Francie pro Kiki</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🇫🇷</text></svg>">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>Francie pro Kiki</h1>
+      <p class="subtitle">Slepá mapa – města, řeky, pohoří</p>
+    </header>
+
+    <main class="main">
+      <!-- Výběr kategorie -->
+      <section id="screen-start" class="screen">
+        <p class="prompt">Vyber kategorii:</p>
+        <div class="category-buttons" role="group" aria-label="Výběr kategorie zkoušení">
+          <button type="button" class="btn btn-category" data-category="city">Města</button>
+          <button type="button" class="btn btn-category" data-category="river">Řeky</button>
+          <button type="button" class="btn btn-category" data-category="mountain">Pohoří</button>
+          <button type="button" class="btn btn-category" data-category="">Všechno</button>
+        </div>
+      </section>
+
+      <!-- Obrazovka kvízu -->
+      <section id="screen-quiz" class="screen hidden">
+        <div class="score" aria-live="polite">
+          <span id="score-text">0 / 0</span>
+        </div>
+        <div id="map-container" class="map-container" role="img" aria-label="Slepá mapa Francie">
+          <!-- SVG se vloží z app.js -->
+        </div>
+        <p id="question-text" class="question-text"></p>
+        <p id="feedback" class="feedback" aria-live="assertive" hidden></p>
+        <div class="quiz-actions">
+          <button type="button" id="btn-next" class="btn btn-primary hidden">Další otázka</button>
+        </div>
+      </section>
+
+      <!-- Výsledek kola -->
+      <section id="screen-result" class="screen hidden">
+        <h2>Výsledek</h2>
+        <p id="result-summary" class="result-summary"></p>
+        <button type="button" id="btn-again" class="btn btn-primary">Znovu</button>
+        <button type="button" id="btn-back" class="btn btn-secondary">Zpět na výběr</button>
+      </section>
+    </main>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
